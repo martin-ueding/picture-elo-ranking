@@ -31,24 +31,19 @@
     <div class="row mt-5">
         <div class="col">
             <h2>Rankings</h2>
-            <table class="table">
-                <thead>
-                <tr>
-                    <th>Image</th>
-                    <th>Filename</th>
-                    <th>ELO</th>
-                </tr>
-                </thead>
-                <tbody>
+            <div class="row">
                 {% for picture in pictures %}
-                    <tr>
-                        <td><img src="{{ url_for('serve_picture', filename=picture.path) }}" height="100"></td>
-                        <td>{{ picture.path }}</td>
-                        <td>{{ picture.elo }}</td>
-                    </tr>
+                    <div class="col-md-3">
+                        <div class="card mb-4">
+                            <img src="{{ url_for('serve_picture', filename=picture.path) }}" class="card-img-top">
+                            <div class="card-body">
+                                <p class="card-text">{{ picture.path.split('/')[-1] }}</p>
+                                <p class="card-text">ELO: {{ picture.elo }}</p>
+                            </div>
+                        </div>
+                    </div>
                 {% endfor %}
-                </tbody>
-            </table>
+            </div>
         </div>
     </div>
 
