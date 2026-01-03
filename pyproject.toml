@@ -1,0 +1,7 @@
+[project]
+name = "picture-elo-ranking"
+version = "0.1.0"
+description = "Rank pictures via pairwise matches using the ELO algorithm."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = ["flask>=3.1.2"]
