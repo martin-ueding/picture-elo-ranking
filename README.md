@@ -13,3 +13,5 @@ Run with this:
 ```bash
 uv run python main.py -- *.jpg
 ```
+
+This app has been completely coded by Google Gemini, using 732k tokens with `gemini-2.5-pro`, 292k tokens with `gemini-2.5-flash` and 39k tokens with `gemini-2.5-flash-lite`.
