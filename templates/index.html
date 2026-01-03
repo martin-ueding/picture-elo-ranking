@@ -15,14 +15,14 @@
         <div class="col-md-6">
             <div class="card">
                 <a href="{{ url_for('vote', winner_id=picture1.id, loser_id=picture2.id) }}">
-                    <img src="{{ url_for('serve_picture', filename=picture1.path) }}" class="img-fluid">
+                    <img src="{{ url_for('serve_picture', picture_id=picture1.id) }}" class="img-fluid">
                 </a>
             </div>
         </div>
         <div class="col-md-6">
             <div class="card">
                 <a href="{{ url_for('vote', winner_id=picture2.id, loser_id=picture1.id) }}">
-                    <img src="{{ url_for('serve_picture', filename=picture2.path) }}" class="img-fluid">
+                    <img src="{{ url_for('serve_picture', picture_id=picture2.id) }}" class="img-fluid">
                 </a>
             </div>
         </div>
@@ -35,9 +35,9 @@
                 {% for picture in pictures %}
                     <div class="col-md-3">
                         <div class="card mb-4">
-                            <img src="{{ url_for('serve_picture', filename=picture.path) }}" class="card-img-top">
+                            <img src="{{ url_for('serve_picture', picture_id=picture.id) }}" class="card-img-top">
                             <div class="card-body">
-                                <p class="card-text">{{ picture.path.split('/')[-1] }}</p>
+                                <p class="card-text">{{ picture.path.name }}</p>
                                 <p class="card-text">ELO: {{ picture.elo }}</p>
                             </div>
                         </div>

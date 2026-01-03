@@ -1,4 +1,3 @@
-import os
 import random
 import uuid
 from pathlib import Path
@@ -44,7 +43,7 @@ class Picture:
 
 
 # --- Flask
-def create_app(pictures, picture_base_path):
+def create_app(pictures):
     app = Flask(__name__)
     app.secret_key = os.urandom(24)
 
@@ -86,16 +85,19 @@ def create_app(pictures, picture_base_path):
     @app.route("/rename", methods=["POST"])
     def rename():
         for picture in pictures.values():
-            p = Path(picture_base_path) / picture.path
+            p = picture.path
             new_name = f"{picture.elo}_{picture.id}"
             new_path = p.with_stem(new_name)
             p.rename(new_path)
-            picture.path = new_path.name
+            picture.path = new_path
         return redirect(url_for("index"))
 
-    @app.route('/img/<path:filename>')
-    def serve_picture(filename):
-        return send_from_directory(picture_base_path, filename)
+    @app.route('/img/<picture_id>')
+    def serve_picture(picture_id):
+        picture = pictures.get(picture_id)
+        if not picture:
+            abort(404)
+        return send_from_directory(picture.path.parent, picture.path.name)
 
 
     return app
@@ -103,6 +105,7 @@ def create_app(pictures, picture_base_path):
 
 if __name__ == "__main__":
     import argparse
+    import os
 
     parser = argparse.ArgumentParser(description="Rank pictures with ELO rating.")
     parser.add_argument("picture_paths", nargs="+", help="Paths to the pictures.")
@@ -110,12 +113,11 @@ if __name__ == "__main__":
 
     # --- Load pictures
     pictures = {}
-    picture_base_path = Path(args.picture_paths[0]).parent.resolve()
     for path in args.picture_paths:
-        p = Path(path)
-        picture = Picture(p.name)
+        p = Path(path).resolve()
+        picture = Picture(p)
         pictures[picture.id] = picture
 
     # --- Run app
-    app = create_app(pictures, picture_base_path)
+    app = create_app(pictures)
     app.run(debug=True)
