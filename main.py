@@ -1,7 +1,16 @@
 import random
 import uuid
 from pathlib import Path
-from flask import Flask, render_template, session, redirect, url_for, request, abort, send_from_directory
+from flask import (
+    Flask,
+    render_template,
+    session,
+    redirect,
+    url_for,
+    request,
+    abort,
+    send_from_directory,
+)
 
 
 # --- ELO
@@ -86,19 +95,18 @@ def create_app(pictures):
     def rename():
         for picture in pictures.values():
             p = picture.path
-            new_name = f"{picture.elo}_{picture.id}"
+            new_name = f"{picture.elo:04d}_{picture.id}"
             new_path = p.with_stem(new_name)
             p.rename(new_path)
             picture.path = new_path
         return redirect(url_for("index"))
 
-    @app.route('/img/<picture_id>')
+    @app.route("/img/<picture_id>")
     def serve_picture(picture_id):
         picture = pictures.get(picture_id)
         if not picture:
             abort(404)
         return send_from_directory(picture.path.parent, picture.path.name)
-
 
     return app
 
